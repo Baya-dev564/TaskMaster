@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Gestionnaire de Tâches</title>
+    <meta name="description" content="Application de gestion de tâches développée par Baya AMELLAL PAYAN">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- En-tête principal de l'application -->
+    <header role="banner">
+        <div class="container">
+            <h1><i class="fas fa-tasks" aria-hidden="true"></i> TaskMaster</h1>
+            <p class="subtitle">Développé par Baya AMELLAL PAYAN</p>
+        </div>
+    </header>
+
+    <!-- Navigation principale -->
+    <nav role="navigation" aria-label="Filtres de tâches">
+        <div class="container">
+            <h2 class="visually-hidden">Filtrer les tâches</h2>
+            <ul class="filter-buttons">
+                <li>
+                    <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">
+                        <i class="fas fa-list" aria-hidden="true"></i> 
+                        Toutes (<span id="count-all" aria-live="polite">0</span>)
+                    </button>
+                </li>
+                <li>
+                    <button class="filter-btn" data-filter="pending" type="button" aria-pressed="false">
+                        <i class="fas fa-clock" aria-hidden="true"></i> 
+                        En cours (<span id="count-pending" aria-live="polite">0</span>)
+                    </button>
+                </li>
+                <li>
+                    <button class="filter-btn" data-filter="completed" type="button" aria-pressed="false">
+                        <i class="fas fa-check" aria-hidden="true"></i> 
+                        Terminées (<span id="count-completed" aria-live="polite">0</span>)
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main>
+        <div class="container">
+            
+            <!-- Section pour ajouter une nouvelle tâche -->
+            <section aria-labelledby="add-task-heading">
+                <header>
+                    <h2 id="add-task-heading">Ajouter une nouvelle tâche</h2>
+                </header>
+                
+                <form id="task-form" class="task-form">
+                    <div class="form-group">
+                        <label for="task-input" class="visually-hidden">Description de la tâche</label>
+                        <input 
+                            type="text" 
+                            id="task-input" 
+                            name="taskDescription"
+                            placeholder="Que devez-vous faire ?" 
+                            required 
+                            autocomplete="off"
+                        >
+                        
+                        <label for="priority-select" class="visually-hidden">Niveau de priorité</label>
+                        <select id="priority-select" name="taskPriority">
+                            <option value="low">Priorité Faible</option>
+                            <option value="medium" selected>Priorité Moyenne</option>
+                            <option value="high">Priorité Élevée</option>
+                        </select>
+                        
+                        <button type="submit" class="btn-add">
+                            <i class="fas fa-plus" aria-hidden="true"></i> 
+                            Ajouter
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Section des actions globales -->
+            <section aria-labelledby="actions-heading">
+                <header>
+                    <h2 id="actions-heading" class="visually-hidden">Actions sur les tâches</h2>
+                </header>
+                
+                <div class="actions">
+                    <button id="clear-completed" class="btn-clear" type="button">
+                        <i class="fas fa-trash" aria-hidden="true"></i> 
+                        Supprimer terminées
+                    </button>
+                    
+                    <button id="clear-all" class="btn-clear-all" type="button">
+                        <i class="fas fa-broom" aria-hidden="true"></i> 
+                        Tout effacer
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section d'affichage des tâches -->
+            <section aria-labelledby="tasks-heading">
+                <header>
+                    <h2 id="tasks-heading">Mes Tâches</h2>
+                </header>
+                
+                <div id="tasks-container" class="tasks-container" aria-live="polite">
+                    <!-- État vide par défaut -->
+                    <article class="empty-state" id="empty-state">
+                        <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                        <h3>Aucune tâche pour le moment</h3>
+                        <p>Ajoutez votre première tâche ci-dessus pour commencer !</p>
+                    </article>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 TaskMaster - Projet étudiant de Baya AMELLAL PAYAN</p>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script src="js/taskManager.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
