@@ -1,0 +1,747 @@
+/* ===============================================
+   TASKMASTER - DESIGN MODERNE MINIMALISTE 2025
+   Développé par Baya AMELLAL PAYAN
+   =============================================== */
+
+/* THÈME SOMBRE MODERNE */
+:root {
+  /* Couleurs principales - Mode sombre élégant */
+  --bg-primary: #0f172a;           /* Bleu très sombre */
+  --bg-secondary: #1e293b;         /* Gris-bleu sombre */
+  --bg-surface: #334155;           /* Surface élevée */
+  --bg-card: #475569;              /* Cartes */
+  
+  /* Accents colorés */
+  --accent-primary: #10b981;       /* Vert émeraude */
+  --accent-secondary: #3b82f6;     /* Bleu vif */
+  --accent-warning: #f59e0b;       /* Orange/Ambre */
+  --accent-danger: #ef4444;        /* Rouge */
+  
+  /* Texte */
+  --text-primary: #f8fafc;         /* Blanc cassé */
+  --text-secondary: #cbd5e1;       /* Gris clair */
+  --text-muted: #64748b;           /* Gris moyen */
+  
+  /* Priorités des tâches */
+  --priority-high: #dc2626;        /* Rouge */
+  --priority-medium: #d97706;      /* Orange */
+  --priority-low: #059669;         /* Vert */
+  
+  /* Espacement moderne */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  
+  /* Typography */
+  --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+  --font-sans: 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', sans-serif;
+  
+  /* Bordures et effets */
+  --border-radius: 0.5rem;
+  --border-color: #3f4a5c;
+  --glow-color: rgba(16, 185, 129, 0.25);
+  
+  /* Animations */
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* RESET MODERNE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ACCESSIBILITÉ */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius);
+}
+
+/* CONTENEUR */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* ===============================================
+   HEADER - STYLE MINIMALISTE MODERNE
+   =============================================== */
+
+header[role="banner"] {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-6) 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+header h1 i {
+  color: var(--accent-primary);
+  font-size: 1.75rem;
+  filter: drop-shadow(0 0 8px var(--glow-color));
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+/* ===============================================
+   NAVIGATION - STYLE PILLS MODERNE
+   =============================================== */
+
+nav[role="navigation"] {
+  background: var(--bg-primary);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.filter-buttons {
+  list-style: none;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 120px;
+  justify-content: center;
+}
+
+.filter-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.filter-btn.active {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px var(--glow-color);
+}
+
+.filter-btn i {
+  font-size: 1rem;
+}
+
+/* ===============================================
+   MAIN CONTENT
+   =============================================== */
+
+main {
+  flex: 1;
+  padding: var(--space-8) 0;
+}
+
+section {
+  margin-bottom: var(--space-8);
+}
+
+section header h2 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+section header h2::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+}
+
+/* ===============================================
+   FORMULAIRES - STYLE MODERNE
+   =============================================== */
+
+.task-form {
+  background: var(--bg-secondary);
+  padding: var(--space-6);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+#task-input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  flex: 1;
+}
+
+#task-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--glow-color);
+  background: var(--bg-card);
+}
+
+#task-input::placeholder {
+  color: var(--text-muted);
+}
+
+#priority-select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 140px;
+}
+
+#priority-select:focus {
+  outline: none;
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.btn-add {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.btn-add:hover {
+  background: #0ea370;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--glow-color);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+/* ===============================================
+   ACTIONS - BOUTONS UTILITAIRES
+   =============================================== */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+  flex-wrap: wrap;
+}
+
+.btn-clear,
+.btn-clear-all {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn-clear:hover {
+  background: var(--accent-warning);
+  color: var(--bg-primary);
+  border-color: var(--accent-warning);
+}
+
+.btn-clear-all:hover {
+  background: var(--accent-danger);
+  color: white;
+  border-color: var(--accent-danger);
+}
+
+/* ===============================================
+   TÂCHES - STYLE CARTES MODERNES
+   =============================================== */
+
+.tasks-container {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  min-height: 200px;
+  padding: var(--space-4);
+}
+
+/* État vide */
+.empty-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  color: var(--accent-primary);
+  opacity: 0.7;
+}
+
+.empty-state h3 {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Cartes de tâches */
+.task-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--priority-low);
+  transition: var(--transition);
+}
+
+.task-item.priority-high::before {
+  background: var(--priority-high);
+}
+
+.task-item.priority-medium::before {
+  background: var(--priority-medium);
+}
+
+.task-item:hover {
+  background: var(--bg-card);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+}
+
+.task-checkbox:hover {
+  border-color: var(--accent-primary);
+}
+
+.task-checkbox.completed {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+.task-text {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-priority {
+  padding: var(--space-1) var(--space-2);
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.task-priority.high {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+
+.task-priority.medium {
+  background: rgba(217, 119, 6, 0.2);
+  color: #fdba74;
+}
+
+.task-priority.low {
+  background: rgba(5, 150, 105, 0.2);
+  color: #86efac;
+}
+
+.task-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.task-delete:hover {
+  color: var(--accent-danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ===============================================
+   FOOTER
+   =============================================== */
+
+footer[role="contentinfo"] {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: var(--space-6) 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-3);
+  }
+  
+  .form-group {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  
+  .filter-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .filter-btn {
+    min-width: 200px;
+  }
+  
+  header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ===============================================
+   ANIMATIONS D'ENTRÉE
+   =============================================== */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.7; 
+  }
+}
+
+.btn-add:hover i {
+  animation: pulse 1s infinite;
+}
+
+/* ===============================================
+   STYLES POUR LES ÉLÉMENTS TASK GÉNÉRÉS EN JS
+   =============================================== */
+
+.task-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0; /* Pour éviter le débordement du texte */
+}
+
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    gap: var(--space-2);
+}
+
+.task-date {
+    font-family: var(--font-mono);
+    opacity: 0.8;
+}
+
+/* Amélioration de la checkbox */
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.task-checkbox:hover {
+    border-color: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.task-checkbox.completed {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.task-checkbox i {
+    font-size: 12px;
+}
+
+/* Amélioration du bouton de suppression */
+.task-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: var(--space-2);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    opacity: 0;
+    transform: scale(0.9);
+    flex-shrink: 0;
+}
+
+.task-item:hover .task-delete {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.task-delete:hover {
+    color: var(--accent-danger);
+    background: rgba(239, 68, 68, 0.1);
+    transform: scale(1.1);
+}
+
+.task-delete i {
+    font-size: 14px;
+}
+
+/* Animation d'apparition des tâches */
+.task-item {
+    animation: slideInTask 0.3s ease-out;
+}
+
+@keyframes slideInTask {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive pour les tâches */
+@media (max-width: 768px) {
+    .task-item {
+        padding: var(--space-3);
+        gap: var(--space-2);
+    }
+    
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+    }
+    
+    .task-delete {
+        opacity: 1; /* Toujours visible sur mobile */
+        position: absolute;
+        top: var(--space-2);
+        right: var(--space-2);
+    }
+    
+    .task-item {
+        position: relative;
+        padding-right: var(--space-8); /* Place pour le bouton delete */
+    }
+}
+
+/* Amélioration des états de priorité */
+.task-priority {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* États de focus pour l'accessibilité */
+.task-checkbox:focus,
+.task-delete:focus {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Amélioration des transitions pour la fluidité */
+.task-item,
+.task-checkbox,
+.task-delete,
+.task-text {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* État hover pour toute la tâche */
+.task-item:hover {
+    background: var(--bg-card);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.task-item:hover::before {
+    width: 6px;
+}
