@@ -36,18 +36,10 @@ class TaskManager {
      * Initialise l'application et attache les événements
      */
     init() {
-        console.log('🚀 TaskManager initialisé');
-        
-        // J'attache tous les événements
+        console.log('TaskManager initialisé');
         this.attachEvents();
-        
-        // J'affiche les tâches existantes
         this.render();
-        
-        // Je mets à jour les compteurs
         this.updateCounts();
-        
-        // Je focus automatiquement sur l'input
         this.elements.input.focus();
     }
 
@@ -55,20 +47,17 @@ class TaskManager {
      * Attache tous les événements DOM
      */
     attachEvents() {
-        // Événement de soumission du formulaire
         this.elements.form.addEventListener('submit', (e) => {
             e.preventDefault();
             this.addTask();
         });
 
-        // Événements des boutons de filtre
         this.elements.filterButtons.forEach(button => {
             button.addEventListener('click', (e) => {
                 this.setFilter(e.currentTarget.dataset.filter);
             });
         });
 
-        // Événements des boutons de suppression
         this.elements.clearCompleted.addEventListener('click', () => {
             this.clearCompletedTasks();
         });
@@ -77,7 +66,6 @@ class TaskManager {
             this.clearAllTasks();
         });
 
-        // Raccourcis clavier
         document.addEventListener('keydown', (e) => {
             this.handleKeyboardShortcuts(e);
         });
@@ -90,14 +78,12 @@ class TaskManager {
         const description = this.elements.input.value.trim();
         const priority = this.elements.prioritySelect.value;
 
-        // Validation
         if (!description) {
             this.showNotification('Veuillez saisir une description pour la tâche', 'error');
             this.elements.input.focus();
             return;
         }
 
-        // Création de la tâche
         const task = {
             id: this.taskIdCounter++,
             description,
@@ -107,25 +93,20 @@ class TaskManager {
             completedAt: null
         };
 
-        // Ajout à la liste
-        this.tasks.unshift(task); // J'ajoute en haut de la liste
-
-        // Sauvegarde et mise à jour
+        this.tasks.unshift(task);
         this.saveTasks();
         this.render();
         this.updateCounts();
 
-        // Réinitialisation du formulaire
         this.elements.input.value = '';
         this.elements.prioritySelect.value = 'medium';
         this.elements.input.focus();
 
-        // Notification de succès
         this.showNotification('Tâche ajoutée avec succès !', 'success');
     }
 
     /**
-     * Bascule le statut d'une tâche (terminé/non terminé)
+     * Bascule le statut d'une tâche
      */
     toggleTask(taskId) {
         const task = this.tasks.find(t => t.id === taskId);
@@ -162,7 +143,6 @@ class TaskManager {
     setFilter(filter) {
         this.currentFilter = filter;
         
-        // Mise à jour des boutons
         this.elements.filterButtons.forEach(button => {
             button.classList.toggle('active', button.dataset.filter === filter);
             button.setAttribute('aria-pressed', button.dataset.filter === filter);
@@ -187,7 +167,7 @@ class TaskManager {
             this.saveTasks();
             this.render();
             this.updateCounts();
-            this.showNotification(`${completedCount} tâche(s) terminée(s) supprimée(s)`, 'success');
+            this.showNotification(`${completedCount} tâche(s) supprimée(s)`, 'success');
         }
     }
 
@@ -237,16 +217,165 @@ class TaskManager {
     }
 
     /**
+     * Gère les raccourcis clavier
+     */
+    handleKeyboardShortcuts(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            this.addTask();
+        }
+        
+        if (e.key === 'Escape') {
+            this.elements.input.value = '';
+            this.elements.input.blur();
+        }
+    }
+
+    /**
+     * Rendu de l'interface
+     */
+    render() {
+        const filteredTasks = this.getFilteredTasks();
+        this.elements.container.innerHTML = '';
+        
+        if (filteredTasks.length === 0) {
+            this.showEmptyState();
+            return;
+        }
+        
+        filteredTasks.forEach(task => {
+            const taskElement = this.createTaskElement(task);
+            this.elements.container.appendChild(taskElement);
+        });
+    }
+
+    /**
+     * Affiche l'état vide
+     */
+    showEmptyState() {
+        const messages = {
+            all: {
+                icon: 'fas fa-clipboard-list',
+                title: 'Aucune tâche pour le moment',
+                text: 'Ajoutez votre première tâche ci-dessus !'
+            },
+            pending: {
+                icon: 'fas fa-check-circle',
+                title: 'Toutes les tâches sont terminées !',
+                text: 'Félicitations ! Vous avez terminé toutes vos tâches.'
+            },
+            completed: {
+                icon: 'fas fa-hourglass-half',
+                title: 'Aucune tâche terminée',
+                text: 'Les tâches terminées apparaîtront ici.'
+            }
+        };
+
+        const message = messages[this.currentFilter] || messages.all;
+        const emptyState = document.createElement('article');
+        emptyState.className = 'empty-state';
+        emptyState.innerHTML = `
+            <i class="${message.icon}" aria-hidden="true"></i>
+            <h3>${message.title}</h3>
+            <p>${message.text}</p>
+        `;
+
+        this.elements.container.appendChild(emptyState);
+    }
+
+    /**
+     * Crée un élément DOM pour une tâche
+     */
+    createTaskElement(task) {
+        const taskDiv = document.createElement('div');
+        taskDiv.className = `task-item priority-${task.priority}`;
+        
+        const createdDate = new Date(task.createdAt).toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        taskDiv.innerHTML = `
+            <div class="task-checkbox ${task.completed ? 'completed' : ''}" 
+                 onclick="window.taskManager.toggleTask(${task.id})">
+                ${task.completed ? '<i class="fas fa-check"></i>' : ''}
+            </div>
+            
+            <div class="task-content">
+                <div class="task-text ${task.completed ? 'completed' : ''}">${task.description}</div>
+                <div class="task-meta">
+                    <span class="task-date">${createdDate}</span>
+                    <span class="task-priority ${task.priority}">${this.getPriorityLabel(task.priority)}</span>
+                </div>
+            </div>
+            
+            <button class="task-delete" onclick="window.taskManager.deleteTask(${task.id})">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+
+        return taskDiv;
+    }
+
+    /**
+     * Retourne le label de priorité
+     */
+    getPriorityLabel(priority) {
+        const labels = {
+            high: 'Élevée',
+            medium: 'Moyenne',
+            low: 'Faible'
+        };
+        return labels[priority] || 'Moyenne';
+    }
+
+    /**
+     * Sauvegarde les tâches
+     */
+    saveTasks() {
+        try {
+            localStorage.setItem('taskmaster-tasks', JSON.stringify(this.tasks));
+            localStorage.setItem('taskmaster-counter', this.taskIdCounter.toString());
+        } catch (error) {
+            console.error('Erreur sauvegarde:', error);
+        }
+    }
+
+    /**
+     * Charge les tâches
+     */
+    loadTasks() {
+        try {
+            const saved = localStorage.getItem('taskmaster-tasks');
+            return saved ? JSON.parse(saved) : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    /**
+     * Récupère le prochain ID
+     */
+    getNextId() {
+        try {
+            const saved = localStorage.getItem('taskmaster-counter');
+            const maxId = this.tasks ? this.tasks.reduce((max, task) => Math.max(max, task.id || 0), 0) : 0;
+            return Math.max(parseInt(saved) || 1, maxId + 1);
+        } catch (error) {
+            return 1;
+        }
+    }
+
+    /**
      * Affiche une notification
      */
     showNotification(message, type = 'info') {
-        // Je crée un élément de notification
         const notification = document.createElement('div');
         notification.className = `notification notification-${type}`;
         notification.textContent = message;
-        notification.setAttribute('role', 'alert');
         
-        // Styles inline pour la notification
         Object.assign(notification.style, {
             position: 'fixed',
             top: '20px',
@@ -260,7 +389,6 @@ class TaskManager {
             transition: 'transform 0.3s ease-in-out'
         });
 
-        // Couleurs selon le type
         const colors = {
             success: '#10b981',
             error: '#ef4444',
@@ -271,17 +399,20 @@ class TaskManager {
 
         document.body.appendChild(notification);
 
-        // Animation d'entrée
         requestAnimationFrame(() => {
             notification.style.transform = 'translateX(0)';
         });
 
-        // Suppression automatique
         setTimeout(() => {
             notification.style.transform = 'translateX(100%)';
             setTimeout(() => {
-                document.body.removeChild(notification);
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
             }, 300);
         }, 3000);
     }
 }
+
+// Initialisation globale
+window.taskManager = null;

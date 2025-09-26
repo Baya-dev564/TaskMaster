@@ -582,3 +582,166 @@ footer[role="contentinfo"] {
 .btn-add:hover i {
   animation: pulse 1s infinite;
 }
+
+/* ===============================================
+   STYLES POUR LES ÉLÉMENTS TASK GÉNÉRÉS EN JS
+   =============================================== */
+
+.task-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0; /* Pour éviter le débordement du texte */
+}
+
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    gap: var(--space-2);
+}
+
+.task-date {
+    font-family: var(--font-mono);
+    opacity: 0.8;
+}
+
+/* Amélioration de la checkbox */
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.task-checkbox:hover {
+    border-color: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.task-checkbox.completed {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.task-checkbox i {
+    font-size: 12px;
+}
+
+/* Amélioration du bouton de suppression */
+.task-delete {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: var(--space-2);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    opacity: 0;
+    transform: scale(0.9);
+    flex-shrink: 0;
+}
+
+.task-item:hover .task-delete {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.task-delete:hover {
+    color: var(--accent-danger);
+    background: rgba(239, 68, 68, 0.1);
+    transform: scale(1.1);
+}
+
+.task-delete i {
+    font-size: 14px;
+}
+
+/* Animation d'apparition des tâches */
+.task-item {
+    animation: slideInTask 0.3s ease-out;
+}
+
+@keyframes slideInTask {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive pour les tâches */
+@media (max-width: 768px) {
+    .task-item {
+        padding: var(--space-3);
+        gap: var(--space-2);
+    }
+    
+    .task-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+    }
+    
+    .task-delete {
+        opacity: 1; /* Toujours visible sur mobile */
+        position: absolute;
+        top: var(--space-2);
+        right: var(--space-2);
+    }
+    
+    .task-item {
+        position: relative;
+        padding-right: var(--space-8); /* Place pour le bouton delete */
+    }
+}
+
+/* Amélioration des états de priorité */
+.task-priority {
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* États de focus pour l'accessibilité */
+.task-checkbox:focus,
+.task-delete:focus {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Amélioration des transitions pour la fluidité */
+.task-item,
+.task-checkbox,
+.task-delete,
+.task-text {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* État hover pour toute la tâche */
+.task-item:hover {
+    background: var(--bg-card);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.task-item:hover::before {
+    width: 6px;
+}
